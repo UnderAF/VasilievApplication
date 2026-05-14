@@ -1,0 +1,53 @@
+﻿<Window x:Class="Application.AddAnimalDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление животного" 
+        WindowStartupLocation="CenterOwner"
+        MinHeight="430" MinWidth="400"
+        Height="480" Width="500"
+        ResizeMode="NoResize">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Добавление нового животного" FontSize="20" FontWeight="Bold" Margin="0 0 0 20" Grid.Row="0"/>
+        <StackPanel Grid.Row="1" Margin="0 5">
+            <TextBlock Text="Кличка:" FontSize="14" FontWeight="SemiBold" Margin="0 0 0 5"/>
+            <TextBox x:Name="NameBox" Height="35" FontSize="14" Padding="5"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Margin="0 5">
+            <TextBlock Text="Вид:" FontSize="14" FontWeight="SemiBold" Margin="0 0 0 5"/>
+            <ComboBox x:Name="SpeciesBox" Height="35" FontSize="14">
+                <ComboBoxItem Content="Кошка"/>
+                <ComboBoxItem Content="Собака"/>
+                <ComboBoxItem Content="Попугай"/>
+                <ComboBoxItem Content="Хомяк"/>
+                <ComboBoxItem Content="Кролик"/>
+                <ComboBoxItem Content="Другое"/>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Grid.Row="3" Margin="0 5">
+            <TextBlock Text="Возраст (лет):" FontSize="14" FontWeight="SemiBold" Margin="0 0 0 5"/>
+            <TextBox x:Name="AgeBox" Height="35" FontSize="14" Padding="5"/>
+        </StackPanel>
+        <StackPanel Grid.Row="4" Margin="0 5">
+            <TextBlock Text="Статус:" FontSize="14" FontWeight="SemiBold" Margin="0 0 0 5"/>
+            <ComboBox x:Name="StatusBox" Height="35" FontSize="14">
+                <ComboBoxItem Content="На лечении"/>
+                <ComboBoxItem Content="Здоров"/>
+                <ComboBoxItem Content="За ним едут"/>
+            </ComboBox>
+        </StackPanel>
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 20">
+            <Button x:Name="AddButton" Content="Добавить" Width="100" Height="35" Margin="0 0 10 0" Background="#4CAF50" Foreground="White" Cursor="Hand" Click="AddButton_Click"/>
+            <Button x:Name="CancelButton" Content="Отмена" Width="100" Height="35" Background="#f44336" Foreground="White" Cursor="Hand" Click="CancelButton_Click"/>
+        </StackPanel>
+        <TextBlock x:Name="StatusText" Grid.Row="6" Text="" Foreground="Red" FontSize="12" Margin="0 10"/>
+    </Grid>
+</Window>

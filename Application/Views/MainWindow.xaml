@@ -1,0 +1,85 @@
+﻿<Window x:Class="Application.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Application"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="Главное окно" MaxHeight="450" MinHeight="200" MinWidth="400" MaxWidth="815" Height="450" Width="815">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Grid.Row="0" Grid.Column="0">
+            <TextBlock Text="Меню" Margin="15" VerticalAlignment="Top" HorizontalAlignment="Left" FontSize="22"/>
+            <StackPanel Margin="15 70 0 0">
+                <TextBlock x:Name="MenuItemAnimals" Text="Животные" FontSize="20" Margin="0 16 0 0" Cursor="Hand" MouseDown="MenuItem_MouseDown"/>
+                <TextBlock x:Name="MenuItemAddAnimal" Text="Добавление" FontSize="20" Margin="0 16 0 0" Cursor="Hand" MouseDown="MenuItem_MouseDown"/>
+                <TextBlock x:Name="MenuItemEditing" Text="Редактировать" FontSize="20" Margin="0 16 0 0" Cursor="Hand" MouseDown="MenuItem_MouseDown"/>
+                <TextBlock x:Name="MenuItemOwners" Text="Пользователи" FontSize="20" Margin="0 16 0 0" Cursor="Hand" MouseDown="MenuItem_MouseDown"/>
+                <TextBlock x:Name="MenuItemExport" Text="Экспорт" FontSize="20" Margin="0 16 0 0" Cursor="Hand" MouseDown="MenuItem_MouseDown"/>
+            </StackPanel>
+        <StackPanel>
+                <TextBlock/>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel>
+            <Border BorderBrush="Black" BorderThickness="1 0.5 3 3" Width="250" Height="60" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+            <Border BorderBrush="Black" BorderThickness="0 0 3 1.5" Width="250" Height="375" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        </StackPanel>
+        <Border BorderBrush="Black" BorderThickness="1 0.5 1 3" Width="550" Margin="249 0 0 0" Height="60" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <TextBlock Text="Список животных" FontSize="25" TextAlignment="Center" Padding="0 13 0 0"/>
+        </Border>
+        <Grid Background="Black" Width="550" Height="3" Margin="250 135 0 0" HorizontalAlignment="Left" VerticalAlignment="Top"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="250 60 0 0">
+            <TextBlock Text="Кличка" Padding="25 20 0 0" FontSize="18"/>
+            <Grid Width="5" Background="Black" Height="380" Margin="45 0 40 0"/>
+            <TextBlock Text="Вид" Padding="0 20 0 0" FontSize="18"/>
+            <Grid Width="5" Background="Black" Height="380" Margin="45 0 40 0"/>
+            <TextBlock Text="Возраст" Padding="0 20 0 0" FontSize="18"/>
+            <Grid Width="5" Background="Black" Height="380" Margin="25 0 40 0"/>
+            <TextBlock Text="Статус" Padding="0 20 0 0" FontSize="18"/>
+        </StackPanel>
+        <ListBox x:Name="ListAnimals" Background="Transparent" Width="550" Height="290" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="250 145 0 0" BorderThickness="0">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border BorderBrush="#E0E0E0" BorderThickness="0 0 0 1" Background="Transparent" Padding="5">
+                        <Border.Style>
+                            <Style TargetType="Border">
+                                <Style.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter Property="Background" Value="#F5F5F5"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Border.Style>
+                        <StackPanel Orientation="Horizontal" Height="45">
+                            <StackPanel Width="120">
+                                <TextBlock TextAlignment="Center" Text="{Binding name}" FontSize="16" FontWeight="SemiBold" Margin="-25,5,0,10" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <StackPanel Width="100">
+                                <TextBlock TextAlignment="Center" Text="{Binding species}" FontSize="16" FontWeight="SemiBold" Margin="17,5,0,10"/>
+                            </StackPanel>
+                            <StackPanel Width="120">
+                                <StackPanel Orientation="Horizontal" Margin="50,0,0,10">
+                                    <TextBlock Text="{Binding age}" FontWeight="SemiBold" FontSize="22"/>
+                                    <TextBlock Text=" лет" FontSize="16" FontWeight="SemiBold" Margin="3,7,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <StackPanel Width="150">
+                                <TextBlock Text="{Binding status}" TextAlignment="Center" FontSize="16" Margin="60,7,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>
